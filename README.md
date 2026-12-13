@@ -57,6 +57,14 @@ This sets the format for how the dates appear.
 
 The footer uses the site's top-level `copyright` setting. On individual pages, set `showDate: false` to hide the post date, or set `keywords` to a list to populate the keywords meta tag.
 
+## Galleries
+
+Use `{{< gallery "highlights" >}}` to display the entries in `data/highlights.json` in a single column. Use `content_type: "gallery"` with a `title` and an `images` list to group entries in a collapsible section (closed by default). The list can contain images and videos. The group header shows a stack of up to three photos, using their `thumbnail_filename` when available.
+
+- Image entries use `content_type: "image"` and a `file_name` served under `/images/`.
+- Video entries use `content_type: "video"` and a `file_name` served under `/videos/`. An optional `thumbnail_filename` under `/images/` sets the video poster.
+- Both media types accept `title`, `description`, and `datetime` for captions.
+
 ## Custom CSS
 
 For site-specific styles, create `assets/custom_style.css` in your site (not in the theme). Hydrurga loads it after the theme styles if it exists.

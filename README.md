@@ -23,7 +23,7 @@ That being said, below is all recommended configurations.
 
 baseURL = "https://your_web_site"
 title = "Your Blog"
-theme = "hugo-primer"
+theme = "hydrurga"
 summaryLength = 70
 # Code pen
 pygmentsCodeFences = true
@@ -55,9 +55,23 @@ This sets the format for how the dates appear.
   dateFormat = "Jan 2 2006"
 ```
 
+The footer uses the site's top-level `copyright` setting. On individual pages, set `showDate: false` to hide the post date, or set `keywords` to a list to populate the keywords meta tag.
+
+## Custom CSS
+
+For site-specific styles, create `assets/custom_style.css` in your site (not in the theme). Hydrurga loads it after the theme styles if it exists.
+
+## Ruby annotations
+
+Use the `ruby` shortcode to display pronunciation above text. Set `rb` to the base text and `rt` to the annotation:
+
+```md
+{{< ruby rb="漢字" rt="かんじ" >}}
+```
+
 ## Favicons
 
-Put your favicons in your site's `static\favicon` directory and name appropriately.
+Put your favicons in your site's `static/favicon` directory and name appropriately.
 
 - favicon/favicon.ico
 - favicon/favicon-032.png
@@ -73,7 +87,7 @@ Put your favicons in your site's `static\favicon` directory and name appropriate
 Yes, the world of favicons seems more complicated than it needs to be, but lets try and be accommodating.
 
 ## Contributing
-Issues and PRs are welcome.
+Issues and PRs are welcome. See [the upstream review](UPSTREAM.md) for changes considered from Hugo-Primer.
 
 ## License
 MIT

@@ -76,6 +76,9 @@
             href="{{ `assets/primer-build.css` | relURL }}"
         />
         <link rel="stylesheet" href="{{ `assets/style.css` | relURL }}" />
+        {{- with resources.Get "custom_style.css" }}
+        <link rel="stylesheet" href="{{ .RelPermalink }}" />
+        {{- end }}
 
         {{ range .AlternativeOutputFormats -}} {{ printf `
         <link rel="%s" type="%s" href="%s" title="%s" />

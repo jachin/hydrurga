@@ -7,7 +7,8 @@
   {{ with .Site.Menus.main }}
   <div class="UnderlineNav-body">
     {{ range sort . }}
-    <a class="UnderlineNav-item {{ if $currentPage.IsMenuCurrent "main" . }}selected{{ end }}" href="{{ .URL }}">
+    {{ $isCurrent := or ($currentPage.IsMenuCurrent "main" .) (and .URL (eq (absURL .URL) $currentPage.Permalink)) }}
+    <a class="UnderlineNav-item{{ if $isCurrent }} selected{{ end }}" href="{{ .URL }}"{{ if $isCurrent }} aria-current="page"{{ end }}>
       {{ .Pre }}
       <span>{{ .Name }}</span>
     </a>

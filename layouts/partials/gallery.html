@@ -8,7 +8,7 @@
                         {{ with first 3 (where . "content_type" "image") }}
                             <span class="gallery-stack" aria-hidden="true">
                                 {{ range . }}
-                                    <img src="{{ printf "/images/%s" (.thumbnail_filename | default .file_name) }}" alt="" loading="lazy" decoding="async" />
+                                    <img src="{{ path.Join "/images" (.thumbnail_filename | default .file_name) }}" alt="" loading="lazy" decoding="async" />
                                 {{ end }}
                             </span>
                         {{ end }}
@@ -19,13 +19,13 @@
         {{ else if in (slice "image" "video") .content_type }}
             <figure>
                 {{ if eq .content_type "image" }}
-                    {{ $src := printf "/images/%s" .file_name }}
+                    {{ $src := path.Join "/images" .file_name }}
                     <a class="gallery-photo" href="{{ $src }}">
                         <img src="{{ $src }}" alt="{{ .title | default .description | default .file_name }}" loading="lazy" decoding="async" />
                     </a>
                 {{ else }}
-                    {{ $src := printf "/videos/%s" .file_name }}
-                    <video src="{{ $src }}" controls playsinline preload="none"{{ with .thumbnail_filename }} poster="{{ printf "/images/%s" . }}"{{ end }}>
+                    {{ $src := path.Join "/videos" .file_name }}
+                    <video src="{{ $src }}" controls playsinline preload="none"{{ with .thumbnail_filename }} poster="{{ path.Join "/images" . }}"{{ end }}>
                         <a href="{{ $src }}">Open video</a>
                     </video>
                 {{ end }}

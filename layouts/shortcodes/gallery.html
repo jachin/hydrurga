@@ -1,2 +1,2 @@
-{{ $siteData := .Site.Data }} {{ $gallery := index $siteData (.Get 0) }} {{
-partial "gallery.html" $gallery }}
+{{ $gallery := index hugo.Data (.Get 0) }}
+{{ partial "gallery.html" $gallery }}

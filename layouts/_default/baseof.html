@@ -98,8 +98,7 @@
             </footer>
         </div>
 
-        {{ if and (not .Site.BuildDrafts) (isset .Site.Params
-        "googletagmanagertag") }}
+        {{ if and hugo.IsProduction (isset .Site.Params "googletagmanagertag") }}
         <!-- Google tag (gtag.js) -->
         <script
             async

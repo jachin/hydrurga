@@ -59,10 +59,10 @@ The footer uses the site's top-level `copyright` setting. On individual pages, s
 
 ## Galleries
 
-Use `{{< gallery "highlights" >}}` to display the entries in `data/highlights.json` in a single column. Use `content_type: "gallery"` with a `title` and an `images` list to group entries in a collapsible section (closed by default). The list can contain images and videos. The group header shows a stack of up to three photos, using their `thumbnail_filename` when available.
+Use `{{< gallery "highlights" >}}` to display the entries in `data/highlights.json` in a single column. Use `content_type: "gallery"` with a `title` and an `images` list to group entries in a collapsible section (closed by default). Images and videos can appear directly in the top-level list or inside a group's `images` list. The group header shows a stack of up to three photos, using their `thumbnail_filename` when available.
 
 - Image entries use `content_type: "image"` and a `file_name` served under `/images/`.
-- Video entries use `content_type: "video"` and a `file_name` served under `/videos/`. An optional `thumbnail_filename` under `/images/` sets the video poster.
+- Video entries use `content_type: "video"`. Their `file_name` is relative to `/videos/`, so use `../images/` for videos stored alongside photos under `/images/`. An optional `thumbnail_filename` under `/images/` sets the video poster.
 - Both media types accept `title`, `description`, and `datetime` for captions.
 
 ## Custom CSS
